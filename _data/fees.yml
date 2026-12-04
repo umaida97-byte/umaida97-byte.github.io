@@ -33,7 +33,7 @@ compliance:
   - name: Gas safety certificate
     price: "£75"
   - name: Energy Performance Certificate (EPC)
-    price: "£75"
+    price: "£90"
   - name: Electrical Installation Condition Report (EICR)
     price: "£175"
 
