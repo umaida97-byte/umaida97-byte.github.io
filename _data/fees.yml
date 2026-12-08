@@ -31,7 +31,7 @@ full_management:
 # VAT registered, so no VAT is added to these prices.
 compliance:
   - name: Gas safety certificate
-    price: "£75"
+    price: "£90"
   - name: Energy Performance Certificate (EPC)
     price: "£90"
   - name: Electrical Installation Condition Report (EICR)
