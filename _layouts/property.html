@@ -10,11 +10,14 @@ layout: default
     <p class="property-price">{{ page.price }} per month</p>
     <div class="property-detail">
       <div>
-        {% if page.images %}<div class="property-gallery{% if page.gallery == 'portrait' %} property-gallery--portrait{% endif %}">
+        {% if page.images %}<div class="pg-carousel"><div class="property-gallery{% if page.gallery == 'portrait' %} property-gallery--portrait{% endif %}">
           {% for img in page.images %}<button type="button" class="pg-photo" data-index="{{ forloop.index0 }}" aria-label="View photo {{ forloop.index }} of {{ page.images.size }} full screen"><img src="{{ img }}" alt="{{ page.title }}, photo {{ forloop.index }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async"></button>
           {% endfor %}
         </div>
-        <p class="pg-hint">Click any photo to view it full screen.</p>
+        <button type="button" class="pg-nav pg-prev" aria-label="Previous photos" disabled>&#8249;</button>
+        <button type="button" class="pg-nav pg-next" aria-label="Next photos">&#8250;</button>
+        </div>
+        <p class="pg-hint">Swipe or use the arrows to browse. Click a photo to view it full screen.</p>
         <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
           <button type="button" class="lb-btn lb-close" aria-label="Close photo viewer">&times;</button>
           <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">&#8249;</button>
@@ -24,6 +27,20 @@ layout: default
         </div>
         <script>
         (function () {
+          var track = document.querySelector(".property-gallery");
+          var prevBtn = document.querySelector(".pg-prev"), nextBtn = document.querySelector(".pg-next");
+          function updateNav() {
+            prevBtn.disabled = track.scrollLeft < 5;
+            nextBtn.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 5;
+          }
+          function slide(dir) { track.scrollBy({ left: dir * track.clientWidth * 0.9 }); }
+          if (track && prevBtn && nextBtn) {
+            prevBtn.addEventListener("click", function () { slide(-1); });
+            nextBtn.addEventListener("click", function () { slide(1); });
+            track.addEventListener("scroll", updateNav, { passive: true });
+            window.addEventListener("resize", updateNav);
+            updateNav();
+          }
           var box = document.getElementById("lightbox");
           var photos = Array.prototype.slice.call(document.querySelectorAll(".pg-photo img"));
           if (!box || !photos.length) return;
@@ -31,6 +48,7 @@ layout: default
           var current = 0, opener = null, startX = null;
           function show(i) {
             current = (i + photos.length) % photos.length;
+            if (track) track.scrollLeft = photos[current].parentNode.offsetLeft - track.firstElementChild.offsetLeft;
             img.src = photos[current].src;
             img.alt = photos[current].alt;
             count.textContent = (current + 1) + " / " + photos.length;
