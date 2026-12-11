@@ -640,3 +640,7 @@ img.lazy { background: var(--stone); }
 .consent-banner p { margin: 0; font-size: var(--step--1); }
 .consent-actions { display: flex; gap: 0.75rem; justify-content: flex-end; flex-wrap: wrap; }
 @media (min-width: 700px) { .consent-banner { grid-template-columns: 1fr auto; align-items: center; } }
+
+/* Listings with portrait photos (set gallery: portrait in the listing) */
+.property-gallery--portrait img, .property-gallery--portrait img:first-child { grid-column: auto; aspect-ratio: 3 / 4; }
+@media (min-width: 640px) { .property-gallery--portrait { grid-template-columns: repeat(3, 1fr); } }

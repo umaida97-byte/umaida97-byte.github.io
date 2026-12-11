@@ -10,7 +10,7 @@ layout: default
     <p class="property-price">{{ page.price }} per month</p>
     <div class="property-detail">
       <div>
-        {% if page.images %}<div class="property-gallery">
+        {% if page.images %}<div class="property-gallery{% if page.gallery == 'portrait' %} property-gallery--portrait{% endif %}">
           {% for img in page.images %}<img src="{{ img }}" alt="{{ page.title }}, photo {{ forloop.index }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async">
           {% endfor %}
         </div>{% endif %}
@@ -24,17 +24,28 @@ layout: default
           <div><dt>Rent</dt><dd>{{ page.price }} pcm</dd></div>
           <div><dt>Deposit</dt><dd>{{ page.deposit | default: site.data.fees.tenants.deposit }}</dd></div>
           <div><dt>Available</dt><dd>{{ page.available }}</dd></div>
-          <div><dt>Furnishing</dt><dd>{{ page.furnishing }}</dd></div>
+          {% if page.commercial %}<div><dt>Size</dt><dd>{{ page.size }}</dd></div>
+          <div><dt>Parking</dt><dd>{{ page.parking }}</dd></div>
+          <div><dt>Property type</dt><dd>{{ page.property_type }}</dd></div>
+          <div><dt>Use class</dt><dd>{{ page.use_class }}</dd></div>
+          <div><dt>Rateable value</dt><dd>{{ page.rateable_value }}</dd></div>
+          <div><dt>VAT</dt><dd>{{ page.vat }}</dd></div>
+          <div><dt>Lease</dt><dd>{{ page.lease }}</dd></div>
+          <div><dt>Repairs</dt><dd>{{ page.repairs }}</dd></div>
+          <div><dt>Building insurance</dt><dd>{{ page.insurance }}</dd></div>
+          <div><dt>Area</dt><dd>{{ page.area }}</dd></div>
+          <div><dt>EPC rating</dt><dd>{{ page.epc }}</dd></div>
+          {% else %}<div><dt>Furnishing</dt><dd>{{ page.furnishing }}</dd></div>
           <div><dt>Bedrooms</dt><dd>{{ page.bedrooms }}</dd></div>
           <div><dt>Bathrooms</dt><dd>{{ page.bathrooms }}</dd></div>
           <div><dt>Property type</dt><dd>{{ page.property_type }}</dd></div>
           <div><dt>Area</dt><dd>{{ page.area }}</dd></div>
           <div><dt>EPC rating</dt><dd>{{ page.epc }}</dd></div>
-          <div><dt>Council tax band</dt><dd>{{ page.council_tax }}</dd></div>
+          <div><dt>Council tax band</dt><dd>{{ page.council_tax }}</dd></div>{% endif %}
         </dl>
         <div class="form-panel">
           <h2>Request a viewing</h2>
-          <p>Or call <a href="tel:{{ c.phone_link }}">{{ c.phone }}</a> quoting "{{ page.title }}".</p>
+          {% assign vp = page.viewing_phone | default: c.phone %}{% assign vpl = page.viewing_phone_link | default: c.phone_link %}<p>Or call <a href="tel:{{ vpl }}">{{ vp }}</a> quoting "{{ page.title }}".</p>
           {% include form-viewing.html %}
         </div>
       </aside>

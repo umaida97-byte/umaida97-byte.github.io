@@ -32,4 +32,10 @@
 Renters' Rights Act reminders: show one clear rent figure, don't invite offers above it,
 and don't use wording that excludes tenants on benefits or with children.
 
+Commercial lets: add `commercial: true` and fill in `size`, `parking`, `use_class`,
+`rateable_value`, `vat`, `lease`, `repairs` and `insurance` instead of bedrooms, bathrooms,
+furnishing and council tax. Add `gallery: portrait` if the photos are portrait. To show a
+different viewing number, add `viewing_phone` and `viewing_phone_link`.
+See `office-building-birch-terrace-hanley-st1.md` for an example.
+
 When a property is let, change `status` to `Let`, or set `published: false` to remove it.
